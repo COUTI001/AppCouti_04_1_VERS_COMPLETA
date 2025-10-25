@@ -1,0 +1,9 @@
+{
+    // Prefer the project's virtualenv interpreter if present
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+    // If the Code Runner extension is used, make sure it calls the venv python (fallback to system python3)
+    "code-runner.executorMap": {
+        "python": "${workspaceFolder}/.venv/bin/python -u || python3 -u"
+    }
+}

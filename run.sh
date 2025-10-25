@@ -6,17 +6,22 @@
 echo "=== AppCouti - Sistema de Cadastro de Documentos ==="
 echo "Iniciando aplicação..."
 
+VENV_DIR="venv"
+if [ -d ".venv" ]; then
+    VENV_DIR=".venv"
+fi
+
 # Verificar se o ambiente virtual existe
-if [ ! -d "venv" ]; then
+if [ ! -d "$VENV_DIR" ]; then
     echo "❌ Ambiente virtual não encontrado!"
-    echo "Execute primeiro: python3 -m venv venv"
-    echo "Depois: source venv/bin/activate && pip install -r requirements.txt"
+    echo "Execute primeiro: python3 -m venv .venv  # ou venv"
+    echo "Depois: source $VENV_DIR/bin/activate && pip install -r requirements.txt"
     exit 1
 fi
 
 # Ativar ambiente virtual
-echo "🔧 Ativando ambiente virtual..."
-source venv/bin/activate
+echo "🔧 Ativando ambiente virtual... ($VENV_DIR)"
+source "$VENV_DIR/bin/activate"
 
 # Verificar se as dependências estão instaladas
 echo "🔍 Verificando dependências..."
@@ -30,7 +35,7 @@ fi
 echo "✅ Ambiente configurado com sucesso!"
 echo "🚀 Iniciando aplicação..."
 
-# Executar a aplicação
-python3 telaLogin.py
+# Executar a aplicação usando o python do venv
+"$VENV_DIR/bin/python" telaLogin.py
 
 echo "👋 Aplicação encerrada."

@@ -9,130 +9,136 @@ Sistema de gerenciamento de documentos com interface gráfica desenvolvido em Py
 - **pip3** (gerenciador de pacotes Python)
 
 ## 🚀 Instalação Rápida
+# AppCouti - Sistema de Cadastro de Documentos
 
-### Opção 1: Instalação Automática
+Sistema de gerenciamento de documentos com interface gráfica desenvolvido em Python (Tkinter).
+
+## 📋 Pré-requisitos
+
+- Ubuntu / Debian-like (ou qualquer sistema com Python 3)
+- Python 3.8+ (recomendado 3.13+)
+- pip
+
+Observação: o projeto usa um ambiente virtual. Recomendado criar o venv em `.venv` (o `run.sh` e as configurações do workspace procuram por `.venv` primeiro).
+
+## 🚀 Setup rápido (recomendado)
+
+1. Criar o ambiente virtual (na raiz do repositório):
+
 ```bash
-# Execute o script de instalação
-./install.sh
+python3 -m venv .venv
 ```
 
-### Opção 2: Instalação Manual
+2. Ativar o ambiente virtual:
+
 ```bash
-# 1. Criar ambiente virtual
-python3 -m venv venv
-
-# 2. Ativar ambiente virtual
-source venv/bin/activate
-
-# 3. Instalar dependências
-pip install -r requirements.txt
+source .venv/bin/activate
 ```
 
-## 🎯 Execução
+3. Atualizar pip e instalar dependências:
 
-### Opção 1: Script Automático
+```bash
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+```
+
+4. Executar a aplicação (opção recomendada):
+
 ```bash
 ./run.sh
 ```
 
-### Opção 2: Execução Manual
+Ou executar diretamente com o Python do venv:
+
 ```bash
-# Ativar ambiente virtual
-source venv/bin/activate
-
-# Executar aplicação
-python3 telaLogin.py
+.venv/bin/python telaLogin.py
 ```
 
-## 📦 Dependências
+## 🧰 VS Code (opcional)
 
-O projeto utiliza as seguintes bibliotecas Python:
+- Já existe `.vscode/settings.json` no projeto que aponta para `${workspaceFolder}/.venv/bin/python`. Ao abrir o projeto no VS Code, selecione o interpretador `Python: Select Interpreter` apontando para `.venv/bin/python` caso não seja escolhido automaticamente.
+- Se usar a extensão Code Runner, o workspace foi configurado para usar o python do venv ou system `python3` como fallback.
 
-- **Pillow** - Manipulação de imagens
-- **pandas** - Manipulação de dados e planilhas
-- **cryptography** - Criptografia de senhas
-- **tkcalendar** - Widget de calendário para Tkinter
-- **pyperclip** - Funcionalidade de copiar/colar
-- **odfpy** - Suporte para arquivos ODS (OpenDocument)
+## 📦 Dependências principais
 
-## 🔧 Estrutura do Projeto
+- Pillow (imagens)
+- pandas (manipulação de dados)
+- cryptography (Fernet)
+- tkcalendar (widgets de calendário)
+- pyperclip (copiar/colar)
+- odfpy / openpyxl (leitura/escrita de planilhas)
 
-```
-AppCouti_04_1_VERS_COMPLETA/
-├── telaLogin.py          # Arquivo principal da aplicação
-├── Application.py        # Módulo da aplicação principal
-├── requirements.txt      # Dependências do projeto
-├── install.sh           # Script de instalação
-├── run.sh              # Script de execução
-├── venv/               # Ambiente virtual Python
-├── *.ods               # Arquivos de dados (planilhas)
-├── *.png               # Imagens do sistema
-└── *.ico               # Ícones da aplicação
-```
+Todas estão listadas em `requirements.txt`.
 
-## 🖥️ Funcionalidades
+## 🐞 Problemas comuns e soluções
 
-- **Sistema de Login** com criptografia de senhas
-- **Cadastro de Usuários** (administradores e militares)
-- **Gerenciamento de Documentos** com interface gráfica
-- **Importação/Exportação** de planilhas ODS
-- **Sistema de Controle** de documentos com numeração sequencial
-- **Interface Intuitiva** com Tkinter
+- Erro: "/bin/sh: 1: python: not found"
+	- Causa: algum processo/executor tentou chamar `python` (não presente). Solução: use o Python do venv ou instale o pacote `python-is-python3` no sistema se realmente quiser o comando `python`:
 
-## 🔒 Segurança
-
-- Senhas criptografadas usando **Fernet** (cryptography)
-- Chaves de criptografia geradas automaticamente
-- Dados armazenados em arquivos ODS locais
-
-## 🐛 Solução de Problemas
-
-### Erro: "tkinter não encontrado"
 ```bash
-# Instalar tkinter no Ubuntu
+sudo apt update
+sudo apt install python-is-python3
+```
+
+- Erro: "tkinter não encontrado"
+	- Instalar o pacote do sistema:
+
+```bash
 sudo apt update
 sudo apt install python3-tk
 ```
 
-### Erro: "PIL não encontrado"
+- Erro ao instalar/compilar Pillow (dependências de sistema)
+	- Exemplo de pacotes úteis em Debian/Ubuntu:
+
 ```bash
-# Reinstalar Pillow
-source venv/bin/activate
-pip install --upgrade Pillow
+sudo apt install build-essential libjpeg-dev zlib1g-dev libtiff5-dev libfreetype6-dev liblcms2-dev tk-dev
 ```
 
-### Erro: "pandas não consegue ler ODS"
+- Erro: módulo não encontrado (ex.: cryptography)
+	- Garanta que o venv está ativo e que você instalou `requirements.txt` com o pip do venv:
+
 ```bash
-# Instalar dependências para ODS
-source venv/bin/activate
-pip install odfpy openpyxl
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-### Erro: "bitmap not defined" ou problema com ícone .ico
-**Solução**: Este erro foi corrigido! O aplicativo agora detecta automaticamente se está rodando no Linux e usa arquivos PNG como ícone em vez de .ico. Você verá uma mensagem de aviso, mas o aplicativo funcionará normalmente.
+## 🖥️ Observações sobre GUI
 
-## 📝 Notas Importantes
+- Se estiver executando via SSH sem DISPLAY, a interface gráfica (Tkinter) não abrirá. Execute localmente em um desktop ou use X forwarding com cuidado.
+- O app exibe avisos quando não consegue usar `.ico` em Linux e passa a usar PNG automaticamente — é apenas um aviso.
 
-1. **Ambiente Virtual**: Sempre use o ambiente virtual para evitar conflitos de dependências
-2. **Arquivos de Dados**: Os arquivos `.ods` são criados automaticamente na primeira execução
-3. **Imagens**: Certifique-se de que os arquivos de imagem estão no diretório correto
-4. **Permissões**: Os scripts `install.sh` e `run.sh` precisam ter permissão de execução
+## � Estrutura do projeto (resumo)
 
-## 🔄 Atualizações
+```
+AppCouti_04_1_VERS_COMPLETA/
+├── telaLogin.py        # Entrada principal da aplicação
+├── Application.py      # Módulo auxiliar
+├── requirements.txt    # Dependências do projeto
+├── install.sh          # Script de instalação (opcional)
+├── run.sh              # Script de execução (detecta .venv ou venv)
+├── .venv/              # (recomendado) ambiente virtual do projeto
+└── assets/             # imagens, ícones, planilhas (ODS/XLSX)
+```
 
-Para atualizar as dependências:
+## ✅ Comandos úteis
+
 ```bash
-source venv/bin/activate
-pip install --upgrade -r requirements.txt
+# criar e ativar venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# instalar dependências
+.venv/bin/pip install -r requirements.txt
+
+# executar
+./run.sh
 ```
 
 ## 📞 Suporte
 
-Em caso de problemas:
-1. Verifique se todas as dependências estão instaladas
-2. Confirme que o ambiente virtual está ativo
-3. Execute o script de instalação novamente se necessário
+Se encontrar problemas, cole aqui a saída do terminal (mensagens de erro completas) e eu ajudo a resolver.
 
 ---
 
-**Desenvolvido para ambiente Ubuntu Linux com Python 3.13+**
+Desenvolvido para Ubuntu/Debian com Python 3.13+ (também funcionará em outras distribuições com pequenas adaptações)
