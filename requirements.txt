@@ -1,0 +1,23 @@
+# Dependências do projeto AppCouti_04_1_VERS_COMPLETA
+# Interface gráfica e manipulação de imagens
+Pillow>=10.0.0
+
+# Manipulação de dados e planilhas
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Criptografia
+cryptography>=41.0.0
+
+# Calendário para Tkinter
+tkcalendar>=1.6.1
+
+# Funcionalidade de copiar/colar
+pyperclip>=1.8.2
+
+# Suporte para arquivos ODS (OpenDocument Spreadsheet)
+odfpy>=1.4.1
+
+# Dependências adicionais que podem ser necessárias
+python-dateutil>=2.8.0
+pytz>=2023.3
